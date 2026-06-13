@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Checkpoints (large — store in releases or cloud)
+checkpoints/*.pt
+
+# Plots output
+*.png
+*.pdf
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Temp execution files
+/tmp/grpo_exec_*.py
+/tmp/grpo_test_*/
+eval_results.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp

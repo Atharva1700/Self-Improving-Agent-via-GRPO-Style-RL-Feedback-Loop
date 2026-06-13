@@ -1,0 +1,39 @@
+agent:
+  model: "gpt-4o-mini"
+  k_candidates: 4          # Number of rollouts per task (GRPO group size)
+  max_steps: 8             # Max tool calls per episode step
+  temperature: 0.8         # Sampling temperature for diversity
+  max_tokens: 1024
+
+grpo:
+  learning_rate: 3.0e-4
+  epsilon: 1.0e-8          # Stability term for advantage normalization
+  clip_ratio: 0.2          # PPO-style probability ratio clipping
+  entropy_coeff: 0.01      # Entropy bonus coefficient for exploration
+  baseline_momentum: 0.9   # EMA momentum for running reward baseline
+  kl_penalty: 0.05         # KL divergence penalty vs initial policy
+
+policy:
+  hidden_dim: 256
+  embedding_dim: 1536      # text-embedding-3-small output dim
+  num_strategies: 6        # Number of prompt strategies in library
+  num_tools: 4             # Code exec, test runner, search, calculator
+  dropout: 0.1
+
+reward:
+  correctness_weight: 0.60
+  efficiency_weight: 0.20
+  test_pass_weight: 0.20
+  timeout_seconds: 10      # Code execution timeout
+
+training:
+  episodes: 50
+  tasks_per_episode: 10
+  checkpoint_every: 5
+  checkpoint_dir: "checkpoints"
+  seed: 42
+
+tracking:
+  experiment_name: "grpo_agent_v1"
+  run_name: "50ep_baseline"
+  log_every: 1             # Log metrics every N episodes
